@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ruang belajar untuk memahami diri, manusia, dan kehidupan dengan lebih bijaksana.">
+  <title>Ilmu Kehidupan | Belajar Menjalani Hidup</title>
+  <style>
+    :root {
+      --ink: #24342f;
+      --muted: #62736b;
+      --green: #315d4b;
+      --green-dark: #234638;
+      --paper: #f7f8f4;
+      --card: #ffffff;
+      --line: #e1e8e1;
+      --accent: #dce9df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    .page {
+      width: min(900px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 56px 0 36px;
+    }
+
+    header {
+      padding: 44px 38px;
+      color: white;
+      background: linear-gradient(135deg, var(--green-dark), #527b62);
+      border-radius: 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #dce9df;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 7vw, 3.7rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .tagline {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: #edf4ee;
+      font-size: 1.08rem;
+    }
+
+    main { padding: 38px 4px 0; }
+
+    .intro {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .intro p { margin: 10px 0; color: #45574f; }
+
+    .quote {
+      margin: 24px 0 0;
+      padding: 16px 20px;
+      border-left: 3px solid #82a68b;
+      background: #edf2eb;
+      color: #40584a;
+      border-radius: 0 10px 10px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-style: italic;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 14px;
+    }
+
+    .section-heading h2 { margin: 0; font-size: 1.45rem; }
+
+    .label {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .resource {
+      display: block;
+      padding: 22px 24px;
+      color: inherit;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .resource:hover, .resource:focus-visible {
+      border-color: #9dbba3;
+      box-shadow: 0 8px 24px rgba(37, 69, 51, .08);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .resource h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 650;
+    }
+
+    .resource p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .arrow {
+      float: right;
+      margin-left: 12px;
+      color: var(--green);
+      font-size: 1.25rem;
+    }
+
+    .future {
+      margin-top: 16px;
+      padding: 18px 20px;
+      color: var(--muted);
+      background: #f0f2ed;
+      border: 1px dashed #cbd6cb;
+      border-radius: 13px;
+      font-size: .93rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      color: #78867e;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 560px) {
+      .page { padding-top: 20px; }
+      header { padding: 34px 25px; border-radius: 17px; }
+      main { padding-top: 30px; }
+      .section-heading { display: block; }
+      .label { display: block; margin-top: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Ruang belajar dan perenungan</p>
+      <h1>Ilmu Kehidupan</h1>
+      <p class="tagline">Belajar memahami diri, manusia, dan kehidupan agar kita dapat menjalaninya dengan lebih baik.</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h2>Belajar menjalani kehidupan</h2>
+        <p>
+          Kehidupan tidak selalu datang dengan petunjuk yang mudah dipahami.
+          Kita belajar membangun rumah tangga, menjalin hubungan dengan sesama,
+          mengelola pikiran dan perasaan, memahami cara kerja otak, serta mencari
+          makna dan tuntunan melalui agama.
+        </p>
+        <p>
+          Banyak hal dalam hidup tidak cukup hanya dihadapi; ada baiknya juga
+          dipelajari dan direnungkan. Dengan pengetahuan, pengalaman, dan sikap
+          terbuka, kita dapat lebih mengenal diri sendiri, memahami orang lain,
+          serta mempertimbangkan langkah dengan lebih bijaksana.
+        </p>
+        <div class="quote">
+          “Belajar tentang kehidupan bukan untuk menjadi manusia yang sempurna,
+          melainkan untuk terus bertumbuh menjadi lebih baik.”
+        </div>
+      </section>
+
+      <section aria-labelledby="bacaan">
+        <div class="section-heading">
+          <h2 id="bacaan">Bahan belajar</h2>
+          <span class="label">Bacaan yang tersedia</span>
+        </div>
+
+        <a class="resource" href="otak-dapat-wujudkan-impian.html">
+          <span class="arrow" aria-hidden="true">↗</span>
+          <div class="resource-top">01 · Pikiran dan pengembangan diri</div>
+          <h3>Otak Dapat Wujudkan Impian</h3>
+          <p>Mengenal peran otak, pikiran, dan usaha dalam mengarahkan diri menuju tujuan.</p>
+        </a>
+
+        <div class="future">
+          <strong>Ruang belajar ini akan terus berkembang.</strong><br>
+          Materi lain akan ditambahkan secara bertahap. Topiknya dapat mencakup
+          psikologi, keluarga, agama, hubungan sosial, dan berbagai pelajaran
+          tentang menjalani kehidupan.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Ilmu Kehidupan · Terus belajar, memahami, dan bertumbuh.
+    </footer>
+  </div>
+</body>
+</html>

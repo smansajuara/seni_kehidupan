@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otak Dapat Mewujudkan Impian</title>
+<style>
+:root{--p:#6c4cf1;--p2:#22d3ee;--bg:#0f1226;--card:#191d3a;--tx:#e9ebff;--mut:#a5abd6;--ok:#22c55e;--no:#ef4444}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at top,#1d2150,var(--bg));color:var(--tx);line-height:1.7;min-height:100vh;overflow-x:hidden}
+:fullscreen{background:radial-gradient(circle at top,#1d2150,#0f1226);overflow:auto}
+
+/* Layar pembuka */
+#intro-screen{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity .8s ease,visibility .8s ease}
+#intro-screen.hide{opacity:0;visibility:hidden}
+#intro-screen .brain{font-size:5rem;animation:pulse 1.2s ease-in-out infinite}
+#intro-screen .load{width:200px;height:6px;background:#232853;border-radius:99px;overflow:hidden;margin-top:22px}
+#intro-screen .load i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p2),var(--p));animation:fill 1.6s ease forwards}
+#intro-screen p{color:var(--mut);margin-top:14px;letter-spacing:.1em}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes fill{to{width:100%}}
+
+/* Animasi masuk */
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.anim{opacity:0}
+body.ready .anim{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s + 1.2s)}
+body.ready header h1{animation:drop 1s ease forwards;animation-delay:1.1s}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+header{text-align:center;padding:56px 20px 30px}
+header h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 10px;background:linear-gradient(90deg,var(--p2),var(--p),#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+header p{color:var(--mut);max-width:620px;margin:auto}
+main{max-width:860px;margin:auto;padding:0 18px 70px}
+.card{background:var(--card);border:1px solid #2b3070;border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 10px 30px #0006}
+.video{width:100%;border:0;border-radius:14px;background:#000}
+.placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:20px;background:#10132e}
+#player iframe.video{min-height:420px}
+.src{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.src input{flex:1;min-width:220px;padding:10px 14px;border-radius:10px;border:1px solid #3a4090;background:#10132e;color:var(--tx)}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--p),#8b5cf6);transition:.2s;font-size:1rem}
+button:hover{transform:translateY(-2px)}
+.link{display:inline-block;margin-top:10px;color:var(--p2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 10px}
+.tab{background:#232853;color:var(--mut)}
+.tab.active{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}
+.pane{display:none}
+.pane.active{display:block;animation:zoom .5s ease}
+.pill{display:inline-block;background:#2a2f6b;color:var(--p2);border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+h2{margin-top:0}
+.hack{border-left:4px solid var(--p2);background:#10132e;padding:12px 16px;border-radius:0 12px 12px 0;margin-top:12px}
+.q{margin-bottom:26px;animation:zoom .4s ease}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#232853;color:var(--tx);font-weight:400}
+.opt.ok{background:var(--ok)}
+.opt.no{background:var(--no)}
+.opt:disabled{cursor:default;transform:none}
+.fb{font-size:.92rem;color:var(--mut);min-height:1.2em}
+.bar{height:10px;background:#232853;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p2),var(--p));transition:.4s}
+#result{display:none;text-align:center;font-size:1.3rem;padding:20px 0;animation:zoom .5s ease}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div id="intro-screen">
+  <div class="brain">🧠</div>
+  <div class="load"><i></i></div>
+  <p>MEMUAT...</p>
+</div>
+
+<header>
+  <h1>🧠 Otak Dapat Mewujudkan Impian</h1>
+  <p class="anim" style="--d:.3">Tiga cara memanfaatkan celah sistem otak agar impianmu lebih mudah terwujud.</p>
+  <button class="anim" style="--d:.5;margin-top:18px" id="fsBtn" onclick="toggleFS()">⛶ Layar Penuh</button>
+</header>
+
+<main>
+  <section class="card anim" style="--d:.7">
+    <div id="player"></div>
+    <div class="src">
+      <input id="urlInput" type="url" placeholder="Tempel tautan video sumber (Facebook, YouTube)">
+      <button onclick="loadVideo(document.getElementById('urlInput').value)">Tampilkan</button>
+    </div>
+  </section>
+
+  <div class="tabs anim" style="--d:.9">
+    <button class="tab active" data-t="intro">Pengantar</button>
+    <button class="tab" data-t="c1">Cara 1</button>
+    <button class="tab" data-t="c2">Cara 2</button>
+    <button class="tab" data-t="c3">Cara 3</button>
+    <button class="tab" data-t="quiz">📝 Kuis</button>
+  </div>
+
+  <section class="card pane active reveal" id="intro">
+    <h2>Pengantar</h2>
+    <p>Banyak orang tidak sadar bahwa otak manusia punya celah sistem yang bisa dimanfaatkan untuk mewujudkan mimpi. Cara nomor tiga adalah yang paling sulit ditolak oleh pikiran.</p>
+    <p>Selama ini, banyak orang menyalahkan diri sendiri dan merasa gagal setiap kali impiannya tidak terwujud. Mereka mengira dirinya kurang disiplin, kurang pintar, atau tidak berbakat. Padahal masalahnya bukan pada kemampuan, melainkan karena mereka melawan cara kerja otak sendiri.</p>
+    <p>Secara alami, otak manusia didesain untuk bertahan hidup dan menghindari risiko, bukan untuk membuatmu sukses. Untuk membalik sistem ini, lakukan tiga cara berikut.</p>
+  </section>
+
+  <section class="card pane reveal" id="c1">
+    <span class="pill">CARA 1</span>
+    <h2>Bajak Filter Fokus Otak</h2>
+    <p>Di dalam batang otak ada sistem bernama Reticular Activating System (RAS). Neuroscientist Dr. Andrew Huberman menjelaskan bahwa sistem ini menyaring jutaan informasi setiap detik dan hanya meloloskan apa yang dianggap penting. Jika pikiran terus fokus pada ketakutan dan alasan, RAS akan mencari ribuan bukti bahwa impian itu mustahil.</p>
+    <div class="hack"><b>Cara meretasnya:</b> tulis target spesifikmu setiap hari. Ini memaksa RAS mengkalibrasi ulang fokusnya, sehingga otak otomatis peka melihat peluang yang sebelumnya tidak terlihat.</div>
+  </section>
+
+  <section class="card pane reveal" id="c2">
+    <span class="pill">CARA 2</span>
+    <h2>Visualisasikan Hambatan, Bukan Hanya Sukses</h2>
+    <p>Psikolog dari New York University, Prof. Gabriel Oettingen, menemukan bahwa membayangkan diri sudah sukses saja justru membuat otak mengira tujuan telah tercapai. Akibatnya energi untuk bertindak turun, otak merasa sudah menang dan malas bergerak.</p>
+    <div class="hack"><b>Cara meretasnya:</b> gunakan teknik mental contrasting. Bayangkan impianmu tercapai, lalu hadapkan dengan rintangan paling realistis yang akan muncul. Bayangkan juga langkah konkretmu melewatinya. Otak akan masuk ke mode pemecah masalah.</div>
+  </section>
+
+  <section class="card pane reveal" id="c3">
+    <span class="pill">CARA 3</span>
+    <h2>Manipulasi Identitas</h2>
+    <p>Dalam buku Atomic Habits, James Clear menjelaskan bahwa otak punya dorongan biologis untuk selalu bertindak konsisten dengan identitas yang diyakininya. Otak akan menolak target yang dianggap bukan dirimu.</p>
+    <div class="hack"><b>Cara meretasnya:</b> berhenti memakai bahasa keinginan seperti "aku pengin punya bisnis" atau "aku lagi coba rajin". Gantilah dengan pernyataan identitas: "Aku adalah orang yang selalu mengeksekusi rencana setiap hari." Lewat aksi-aksi kecil, pikiran bawah sadar akan menyesuaikan perilakumu.</div>
+    <p style="margin-top:18px">Otak adalah mesin paling canggih di dunia, tetapi tidak datang dengan buku manual. Mulai hari ini, pegang kendalinya. Simpan video ini sebagai pengingat harian dan bagikan ke orang yang berjuang bersamamu.</p>
+  </section>
+
+  <section class="card pane reveal" id="quiz">
+    <h2>Uji Pemahaman</h2>
+    <div class="bar"><i id="prog"></i></div>
+    <div id="qbox"></div>
+    <div id="result"></div>
+    <button onclick="resetQuiz()">↻ Ulangi</button>
+  </section>
+</main>
+
+<footer>Ringkasan edukatif dari transkrip video. Tekan F untuk layar penuh.</footer>
+
+<script>
+const VIDEO_URL = "https://www.facebook.com/reel/1396598229141870";
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('intro-screen').classList.add('hide');
+    document.body.classList.add('ready');
+    document.querySelectorAll('.reveal.active').forEach(e => e.classList.add('in'));
+  }, 1800);
+});
+
+function loadVideo(u){
+  const p = document.getElementById('player');
+  u = (u || "").trim();
+  if(!u){
+    p.innerHTML = '<div class="video placeholder">Tempel tautan video sumber di kolom bawah untuk menampilkannya di sini.</div>';
+    return;
+  }
+  const yt = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  const safe = encodeURI(u);
+  let html = '';
+  if(yt){
+    html = '<iframe class="video" style="aspect-ratio:16/9" src="https://www.youtube.com/embed/'+yt[1]+'" allowfullscreen loading="lazy"></iframe>';
+  }else if(/facebook\.com|fb\.watch/.test(u)){
+    html = '<iframe class="video" style="aspect-ratio:9/16;max-height:640px;display:block;margin:auto;width:auto;max-width:100%" '+
+      'src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false&width=360" '+
+      'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+  }else{
+    html = '<div class="video placeholder"><div>Platform ini tidak mendukung sematan otomatis.</div></div>';
+  }
+  p.innerHTML = html + '<div style="text-align:center"><a class="link" href="'+safe+'" target="_blank" rel="noopener">▶ Buka video sumber</a></div>';
+}
+document.getElementById('urlInput').value = VIDEO_URL;
+loadVideo(VIDEO_URL);
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab,.pane').forEach(e => e.classList.remove('active'));
+  b.classList.add('active');
+  const pane = document.getElementById(b.dataset.t);
+  pane.classList.add('active');
+  pane.classList.add('in');
+});
+
+function toggleFS(){
+  const el = document.documentElement;
+  if(!document.fullscreenElement){
+    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+  }else{
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  }
+}
+document.addEventListener('fullscreenchange', () => {
+  document.getElementById('fsBtn').textContent =
+    document.fullscreenElement ? '⤢ Keluar Layar Penuh' : '⛶ Layar Penuh';
+});
+document.addEventListener('keydown', e => {
+  if((e.key === 'f' || e.key === 'F') && !/INPUT|TEXTAREA/.test(e.target.tagName)) toggleFS();
+});
+
+const Q = [
+  {q:"Menurut video, mengapa banyak orang gagal mewujudkan impian?",
+   o:["Kurang pintar dan tidak berbakat","Melawan cara kerja otaknya sendiri","Tidak memiliki cukup uang","Kurang dukungan keluarga"],
+   a:1,e:"Masalahnya bukan kemampuan, tetapi melawan cara kerja otak sendiri."},
+  {q:"Apa fungsi Reticular Activating System (RAS)?",
+   o:["Menyimpan ingatan jangka panjang","Mengatur detak jantung","Menyaring informasi dan meloloskan yang dianggap penting","Menghasilkan emosi bahagia"],
+   a:2,e:"RAS menyaring jutaan informasi per detik dan hanya meloloskan yang dianggap penting."},
+  {q:"Mengapa hanya membayangkan kesuksesan dapat menurunkan energi untuk bertindak?",
+   o:["Otak merasa tujuan sudah tercapai","Otak takut pada kegagalan","Otak kelelahan berpikir","Otak tidak mampu berimajinasi"],
+   a:0,e:"Otak mengira tujuan sudah tercapai, sehingga malas bergerak."},
+  {q:"Apa yang dimaksud teknik mental contrasting?",
+   o:["Membandingkan diri dengan orang sukses","Membayangkan impian tercapai, lalu menghadapkannya dengan rintangan realistis dan langkah mengatasinya","Menghindari semua pikiran negatif","Menulis target secara acak setiap minggu"],
+   a:1,e:"Impian dipadukan dengan rintangan realistis dan langkah konkret, sehingga otak masuk mode pemecah masalah."},
+  {q:"Manakah contoh pernyataan identitas yang sesuai dengan video?",
+   o:["\"Aku pengin punya bisnis.\"","\"Aku lagi coba rajin.\"","\"Semoga aku bisa disiplin.\"","\"Aku adalah orang yang selalu mengeksekusi rencana setiap hari.\""],
+   a:3,e:"Pernyataan identitas memakai kalimat \"aku adalah...\", bukan bahasa keinginan."}
+];
+let i = 0, score = 0;
+
+function show(){
+  const box = document.getElementById('qbox'), res = document.getElementById('result');
+  document.getElementById('prog').style.width = (i / Q.length * 100) + '%';
+  if(i >= Q.length){
+    box.innerHTML = '';
+    res.style.display = 'block';
+    const em = score === 5 ? '🏆' : score >= 3 ? '👏' : '💪';
+    res.innerHTML = em + ' Skor kamu <b>' + score + ' / ' + Q.length + '</b>';
+    return;
+  }
+  res.style.display = 'none';
+  const c = Q[i];
+  box.innerHTML = '<div class="q"><p><b>' + (i+1) + '. ' + c.q + '</b></p>' +
+    c.o.map((t,k) => '<button class="opt" onclick="pick('+k+')">' + String.fromCharCode(65+k) + '. ' + t + '</button>').join('') +
+    '<p class="fb" id="fb"></p><button id="nx" style="display:none" onclick="i++;show()">Lanjut →</button></div>';
+}
+function pick(k){
+  const c = Q[i], bs = document.querySelectorAll('.opt'), fb = document.getElementById('fb'), nx = document.getElementById('nx');
+  bs.forEach((b,j) => { b.disabled = true; if(j === c.a) b.classList.add('ok'); });
+  if(k === c.a){ score++; fb.textContent = '✅ Benar! ' + c.e; }
+  else { bs[k].classList.add('no'); fb.textContent = '❌ Kurang tepat. ' + c.e; }
+  nx.style.display = 'inline-block';
+  if(i === Q.length - 1) nx.textContent = 'Lihat hasil';
+}
+function resetQuiz(){ i = 0; score = 0; show(); }
+show();
+</script>
+</body>
+</html>
